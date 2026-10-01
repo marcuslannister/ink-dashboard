@@ -113,7 +113,7 @@ Browser refresh:
 
 [WebLaunch](https://github.com/PaulFreund/WebLaunch) is a KUAL extension designed for the Kindle Touch. On this device it runs the dashboard through Mesquite with no standard browser toolbar.
 
-The app renders the widget content in `bin/` directly. `bin/start.sh` probes which bridge address is reachable (USB ethernet first, then LAN), rewrites `bin/dash.html` as a one-shot bootstrap page that redirects to `http://<bridge>:8787/?k=1`, and starts the app. From there the bridge page's own `<meta http-equiv="refresh">` keeps the screen updating — there is no launch-time snapshot.
+The app renders the widget content in `bin/` directly. `bin/start.sh` writes `bin/dash.html` as a local page. That page loads the bridge over Wi-Fi at `http://192.168.8.4:8787/?k=1` in an iframe and reloads itself every minute. A failed load retries on the next reload. It does not use USBNetwork.
 
 The `?k=1` flag asks the bridge for the Kindle variant of the page: the 800 × 600 layout pre-scaled to 0.75 for the 600px-wide portrait screen.
 

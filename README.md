@@ -19,7 +19,7 @@ python3 bridge.py
 ```
 
 Open `http://<your-mac-lan-ip>:8787/` on the Kindle, or use KUAL → WebLaunch.
-The extension lives in `kindle/WebLaunch/` (copy it to `/mnt/us/extensions/WebLaunch/` on firmware 5.3.7.3). Edit `USB_URL` / `LAN_URL` in `bin/start.sh` to match the Mac that runs the bridge.
+The extension lives in `kindle/WebLaunch/` (copy it to `/mnt/us/extensions/WebLaunch/` on firmware 5.3.7.3). Edit `BRIDGE_URL` in `bin/start.sh` to match the Mac that runs the bridge. Use the Wi-Fi address, not USBNetwork.
 Find the LAN address with `ipconfig getifaddr en0`.
 
 ### Configuration
